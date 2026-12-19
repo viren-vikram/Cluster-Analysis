@@ -1,0 +1,85 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data cluster;
+5          input ID Innovator Use_message Use_cell Use_PIM Inf_passive INF_active remote_access Share_info Monitor Email Web M_media ergonomic monthly price;
+6          datalines;
+67         ;
+68         run;
+
+NOTE: The data set WORK.CLUSTER has 60 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+69
+70         data clusterdemo;
+71         input ID Age Education Income Construction Emerg Sales Service Professional Compu PDA Cell_Ph PC Away Bus_W PC_Mag Field_S M_Gourm;
+72         datalines;
+133        ;
+134        run;
+
+NOTE: The data set WORK.CLUSTERDEMO has 60 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+135
+136        proc standard data = cluster mean = 0 STD = 1 out = clusterSTD;
+137        var Innovator Use_message Use_cell Use_PIM Inf_passive INF_active remote_access Share_info Monitor Email Web M_media ergonomic monthly price;
+138        run;
+
+NOTE: There were 60 observations read from the data set WORK.CLUSTER.
+NOTE: The data set WORK.CLUSTERSTD has 60 observations and 16 variables.
+NOTE: PROCEDURE STANDARD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+139
+140        proc fastclus data = clusterSTD maxclusters = 4 replace = full out = manualcluster;
+141        id ID;
+142        run;
+NOTE: The data set WORK.MANUALCLUSTER has 60 observations and 18 variables.
+NOTE: PROCEDURE FASTCLUS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+143
+144        proc sort data = manualcluster;
+145        by ID;
+146        run;
+NOTE: There were 60 observations read from the data set WORK.MANUALCLUSTER.
+NOTE: The data set WORK.MANUALCLUSTER has 60 observations and 18 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+147
+148        data manualclustered;
+149        merge manualcluster clusterdemo; by ID;
+150        run;
+
+NOTE: There were 60 observations read from the data set WORK.MANUALCLUSTER.
+NOTE: There were 60 observations read from the data set WORK.CLUSTERDEMO.
+NOTE: The data set WORK.MANUALCLUSTERED has 60 observations and 35 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+151
+152        proc means data = manualclustered;
+153        class cluster;
+154        run;
+NOTE: There were 60 observations read from the data set WORK.MANUALCLUSTERED.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

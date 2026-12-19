@@ -1,0 +1,64 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data factor;
+5          input (likeable knowledgeable unattractive Intelligent notsimilar goodlooking unexciting confident friendly unbelievable expert ugly dontidentify competent active irritating nottrustworthy dull notsincere) (1.);
+6          datalines;
+87         ;
+88         run;
+
+NOTE: The data set WORK.FACTOR has 80 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+89
+90         proc corr data = factor;
+91         run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+92
+93         proc factor data = factor
+94         method = principal
+95         priors = smc
+96         rotate = none
+97         scree;
+98         var likeable knowledgeable unattractive Intelligent notsimilar goodlooking unexciting confident friendly unbelievable expert ugly dontidentify competent active irritating nottrustworthy dull notsincere;
+99         run;
+NOTE: PROCEDURE FACTOR used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+100
+101        proc factor data = factor
+102        method = principal
+103        priors = smc
+104        nfactors=3
+105        rotate = none
+106        scree;
+107        var likeable knowledgeable unattractive Intelligent notsimilar goodlooking unexciting confident friendly unbelievable expert ugly dontidentify competent active irritating nottrustworthy dull notsincere;
+108        run;
+NOTE: PROCEDURE FACTOR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+109
+110        proc factor data = factor
+111        method = principal
+112        priors = smc
+113        rotate = varimax
+114        scree;
+115        var likeable knowledgeable unattractive Intelligent notsimilar goodlooking unexciting confident friendly unbelievable expert ugly dontidentify competent active irritating nottrustworthy dull notsincere;
+116        run;
+NOTE: PROCEDURE FACTOR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

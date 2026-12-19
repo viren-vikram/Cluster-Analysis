@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-19T11:50:21.046274Z",
+  "_captured_run_id": "r_f8ab3ace172f4c01b9a8472a00e1b90b",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The data set WORK.INITCLUSTER has 119 observations and 26 variables.",
+    "PROCEDURE STANDARD used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

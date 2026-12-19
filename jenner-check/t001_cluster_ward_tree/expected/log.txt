@@ -1,0 +1,59 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data cluster;
+5          input ID Innovator Use_message Use_cell Use_PIM Inf_passive INF_active remote_access Share_info Monitor Email Web M_media ergonomic monthly price;
+6          datalines;
+67         ;
+68         run;
+
+NOTE: The data set WORK.CLUSTER has 60 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+69
+70         proc standard data = cluster mean = 0 STD = 1 out = clusterSTD;
+71         var Innovator Use_message Use_cell Use_PIM Inf_passive INF_active remote_access Share_info Monitor Email Web M_media ergonomic monthly price;
+72         run;
+
+NOTE: There were 60 observations read from the data set WORK.CLUSTER.
+NOTE: The data set WORK.CLUSTERSTD has 60 observations and 16 variables.
+NOTE: PROCEDURE STANDARD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+73
+74         proc cluster data = clusterSTD method = ward
+75         outtree = Initcluster ccc pseudo RMSSTD;
+76         ID ID;
+77         run;
+NOTE: PROC CLUSTER: 15 variables clustered using Ward method
+NOTE: The data set WORK.INITCLUSTER has 119 observations and 26 variables.
+NOTE: PROCEDURE CLUSTER used (Total process time):
+      real time           0.34 seconds
+      cpu time            0.33 seconds
+      
+
+78
+79         proc tree data = Initcluster out = fivenodetree n = 4;
+80          copy ID Innovator Use_message Use_cell Use_PIM Inf_passive INF_active remote_access Share_info Monitor Email Web M_media ergonomic monthly price;
+81         run;
+NOTE: PROCEDURE TREE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+82
+83         proc print data = fivenodetree;
+84         run;
+
+NOTE: There were 60 observations read from the data set WORK.FIVENODETREE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

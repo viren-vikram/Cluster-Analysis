@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_factor_principal_varimax",
+  "source_file": "SAS code/assignment 4.sas",
+  "source_blob_sha": "461daa4d1c7d1e63bb8b3196e529a81e72955e9b",
+  "source_commit": "2896109ca8406a80b6ea197e10ef121d8e82a1dd",
+  "notes": "PROC CORR and three PROC FACTOR runs (principal/SMC, 3 factors, varimax); data.txt was not in the repo, so 80 rows of simulated 1-digit ratings with the same 19 variable names stand in."
+}

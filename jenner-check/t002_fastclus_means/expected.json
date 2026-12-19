@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-19T11:50:21.046907Z",
+  "_captured_run_id": "r_44aff30af96a46d9ba6d99c23417a9cb",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "PROCEDURE STANDARD used",
+    "The data set WORK.CLUSTERDEMO has 60 observations and 18 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

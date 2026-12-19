@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-19T11:50:21.047683Z",
+  "_captured_run_id": "r_c0cfdef39c8b408bafe8a81dea7de215",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The data set WORK.FACTOR has 80 observations and 19 variables.",
+    "PROCEDURE FACTOR used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
